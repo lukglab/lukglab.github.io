@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Szczegółowy przewodnik po podróży po USA: Nowy Jork, Las Vegas, parki narodowe, Yellowstone, sekwoje i plaże Los Angeles.">
 <title>USA 2027 — szczegółowy plan podróży</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{--ink:#17212b;--muted:#5e6b75;--paper:#f5f7f8;--card:#fff;--line:#dce3e8;--blue:#174e70;--sand:#d9a85d;--green:#316b58}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -41,9 +42,24 @@ ul{padding-left:20px;margin:8px 0 16px}li{margin:5px 0}
 .summary{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f5;color:#27485c;position:sticky;top:49px}tr:last-child td{border-bottom:0}
 .small{font-size:.9rem;color:var(--muted)}
 .links li{margin:8px 0}
+.map-wrap{scroll-margin-top:78px}
+.map-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.map-filters{display:flex;flex-wrap:wrap;gap:8px}
+.map-btn{border:1px solid var(--line);background:#f4f7f9;color:var(--ink);padding:7px 13px;border-radius:99px;font-size:.88rem;font-weight:600;cursor:pointer}
+.map-btn.active,.map-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.map-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:20px;align-items:stretch}
+#travel-map{width:100%;min-height:460px;border-radius:14px;border:1px solid var(--line);background:#e8eef1;z-index:1}
+.stops-list{max-height:460px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fafcfd}
+.stop-item{width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:9px 11px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;font:inherit;color:var(--ink)}
+.stop-item:hover,.stop-item.active{background:#eaf2f7;border-color:#c6dae6}
+.stop-num{flex:0 0 24px;height:24px;border-radius:99px;background:var(--blue);color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.stop-num.nyc{background:var(--green)}
+.stop-title{font-weight:700;font-size:.92rem;display:block}
+.stop-sub{font-size:.8rem;color:var(--muted);display:block}
 footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .foot{width:min(1120px,100%);margin:auto}footer a{color:#a9d8f2}
+@media(max-width:860px){.map-grid{grid-template-columns:1fr}.stops-list{max-height:280px}}
 @media(max-width:760px){.intro,.daygrid{grid-template-columns:1fr}.hero{min-height:390px}.daybody{padding:18px}.dayhead{padding:18px}.photo{height:220px}main{width:94%}th,td{padding:10px;font-size:.84rem}}
-@media print{nav{display:none}.hero{min-height:260px;print-color-adjust:exact}.day,.panel{break-inside:avoid;box-shadow:none}.photo{height:180px}body{background:white}a{color:inherit}}
+@media print{nav,.map-wrap{display:none}.hero{min-height:260px;print-color-adjust:exact}.day,.panel{break-inside:avoid;box-shadow:none}.photo{height:180px}body{background:white}a{color:inherit}}
 </style>
 </head>
 <body>
@@ -56,7 +72,7 @@ footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .
  </div>
 </header>
 <nav><div class="navinner">
-<a href="#overview">Trasa</a><a href="#nyc">Nowy Jork</a><a href="#southwest">Południowy zachód</a><a href="#yellowstone">Yellowstone</a><a href="#california">Kalifornia</a><a href="#summary">Noclegi</a><a href="#practical">Wskazówki</a>
+<a href="#overview">Trasa</a><a href="#map">Mapa</a><a href="#nyc">Nowy Jork</a><a href="#southwest">Południowy zachód</a><a href="#yellowstone">Yellowstone</a><a href="#california">Kalifornia</a><a href="#summary">Noclegi</a><a href="#practical">Wskazówki</a>
 </div></nav>
 <main>
 <section id="overview" class="intro">
@@ -67,7 +83,25 @@ footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .
   <p class="small">Czasy i odległości są orientacyjne (zaktualizowane o realne czasy przejazdów, korki i górskie drogi). Czas jazdy w kartach oznacza przejazd drogowy, a dla najbardziej napiętych dni dodano realistyczny harmonogram godzinowy uwzględniający postoje, zwiedzanie, tankowanie oraz bufory czasowe.</p>
  </div>
  <div class="panel">
-  <div class="note"><strong>Zdjęcia:</strong> strona pobiera fotografie z Unsplash, dlatego do ich wyświetlenia potrzebny jest internet. Sam przewodnik i opisy są zapisane w pliku.</div>
+  <div class="note"><strong>Zdjęcia i mapa:</strong> strona pobiera fotografie z Unsplash oraz kafelki mapy z OpenStreetMap, dlatego do ich wyświetlenia potrzebny jest internet. Sam przewodnik i opisy są zapisane w pliku.</div>
+ </div>
+</section>
+
+<section id="map" class="map-wrap">
+ <h2 class="section">Mapa przystanków podróży</h2>
+ <div class="panel">
+  <div class="map-toolbar">
+   <div class="map-filters" role="group" aria-label="Filtr przystanków na mapie">
+    <button type="button" class="map-btn active" data-filter="all">Wszystkie przystanki</button>
+    <button type="button" class="map-btn" data-filter="west">Zachód USA (road trip)</button>
+    <button type="button" class="map-btn" data-filter="nyc">Nowy Jork (dni 1–4)</button>
+   </div>
+   <div class="small">Kliknij punkt na liście lub marker na mapie, aby zobaczyć szczegóły.</div>
+  </div>
+  <div class="map-grid">
+   <div id="travel-map" aria-label="Interaktywna mapa przystanków podróży (Leaflet + OpenStreetMap)"></div>
+   <div id="stops-list" class="stops-list" aria-label="Lista przystanków podróży"></div>
+  </div>
  </div>
 </section>
 
@@ -245,6 +279,7 @@ footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .
 
 <h2 id="summary" class="section">Podsumowanie noclegów</h2>
 <div class="summary"><table><thead><tr><th>Termin</th><th>Miejscowość</th><th>Noce</th></tr></thead><tbody>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
 <tr><td>24–27 lipca</td><td>Manhattan, Nowy Jork</td><td>4</td></tr>
 <tr><td>28 lipca</td><td>Las Vegas</td><td>1</td></tr>
 <tr><td>29 lipca</td><td>Grand Canyon Village / Tusayan</td><td>1</td></tr>
@@ -293,4 +328,116 @@ footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .
 </div>
 </main>
 <footer><div class="foot">USA 2027 • Przewodnik podróży • Opracowanie planu: 12 grudnia 2026<br>Strona jest statyczna i responsywna. Fotografie ładują się z internetu.</div></footer>
-</body></html>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+ const STOPS = [
+  { id:"nyc-1", num:"NY1", group:"nyc", day:"Dni 1–4 (24–27.07)", name:"Manhattan & Times Square", desc:"Baza noclegowa, Times Square, Piąta Aleja, High Line", lat:40.7580, lng:-73.9855 },
+  { id:"nyc-2", num:"NY2", group:"nyc", day:"Dzień 2 (25.07)", name:"Central Park & Top of the Rock", desc:"Park, Rockefeller Center, Empire State Building", lat:40.7681, lng:-73.9819 },
+  { id:"nyc-3", num:"NY3", group:"nyc", day:"Dzień 3 (26.07)", name:"Statua Wolności & Dolny Manhattan", desc:"Liberty Island, Ellis Island, Wall Street, 9/11 Memorial", lat:40.6892, lng:-74.0445 },
+  { id:"nyc-4", num:"NY4", group:"nyc", day:"Dzień 4 (27.07)", name:"Brooklyn Bridge & DUMBO", desc:"Brooklyn Bridge, DUMBO, Brooklyn Heights Promenade", lat:40.7033, lng:-73.9881 },
+  { id:"w-1", num:"1", group:"west", day:"Dzień 5 (28.07)", name:"Las Vegas & Sphere", desc:"Przylot LAS, odbiór auta, Strip, Sphere", lat:36.1215, lng:-115.1739 },
+  { id:"w-2", num:"2", group:"west", day:"Dzień 5 (28.07)", name:"Hoover Dam", desc:"Zapora na rzece Kolorado i most widokowy", lat:36.0160, lng:-114.7377 },
+  { id:"w-3", num:"3", group:"west", day:"Dzień 6 (29.07)", name:"Seligman & Williams (Route 66)", desc:"Historyczne przystanki na Route 66", lat:35.3264, lng:-112.8763 },
+  { id:"w-4", num:"4", group:"west", day:"Dni 6–7 (29–30.07)", name:"Grand Canyon South Rim", desc:"Mather Point, Rim Trail, Desert View Watchtower", lat:36.0544, lng:-112.1401 },
+  { id:"w-5", num:"5", group:"west", day:"Dni 7–8 (30–31.07)", name:"Page — Horseshoe Bend & Antelope Canyon", desc:"Horseshoe Bend i Upper Antelope Canyon", lat:36.8790, lng:-111.5104 },
+  { id:"w-6", num:"6", group:"west", day:"Dzień 8 (31.07)", name:"Monument Valley & Goosenecks", desc:"Valley Drive, Mexican Hat, Goosenecks State Park", lat:36.9980, lng:-110.0985 },
+  { id:"w-7", num:"7", group:"west", day:"Dni 9–10 (1–2.08)", name:"Moab — Arches National Park", desc:"Delicate Arch, Devils Garden, Balanced Rock, The Windows", lat:38.7331, lng:-109.5925 },
+  { id:"w-8", num:"8", group:"west", day:"Dzień 11 (3.08)", name:"Salt Lake City", desc:"Przystanek w drodze na północ", lat:40.7608, lng:-111.8910 },
+  { id:"w-9", num:"9", group:"west", day:"Dzień 11 (3.08)", name:"Idaho Falls", desc:"Nocleg nad rzeką Snake", lat:43.4917, lng:-112.0339 },
+  { id:"w-10", num:"10", group:"west", day:"Dni 12–13 (4–5.08)", name:"Yellowstone National Park", desc:"Old Faithful, Grand Prismatic, Kanion, Hayden Valley", lat:44.4280, lng:-110.5885 },
+  { id:"w-11", num:"11", group:"west", day:"Dzień 14 (6.08)", name:"Twin Falls — Shoshone Falls", desc:"Wodospad na rzece Snake w drodze do Nevady", lat:42.5963, lng:-114.3956 },
+  { id:"w-12", num:"12", group:"west", day:"Dzień 14 (6.08)", name:"Elko", desc:"Nocleg tranzytowy w Nevadzie", lat:40.8324, lng:-115.7631 },
+  { id:"w-13", num:"13", group:"west", day:"Dzień 15 (7.08)", name:"Reno & Lake Tahoe", desc:"Reno oraz opcjonalnie Lake Tahoe", lat:39.5296, lng:-119.8138 },
+  { id:"w-14", num:"14", group:"west", day:"Dni 16–18 (8–10.08)", name:"Sequoia & Kings Canyon (Three Rivers)", desc:"General Sherman Tree, Moro Rock, General Grant Tree", lat:36.4864, lng:-118.5658 },
+  { id:"w-15", num:"15", group:"west", day:"Dni 19–22 (11–14.08)", name:"Los Angeles, Santa Monica & Hollywood", desc:"Plaże Santa Monica/Venice, Hollywood, Griffith Observatory, wylot LAX", lat:34.0522, lng:-118.2437 }
+ ];
+
+ let currentFilter = "all";
+ const listEl = document.getElementById("stops-list");
+ const filterBtns = document.querySelectorAll(".map-btn");
+
+ const map = L.map("travel-map").setView([39.2, -114.5], 5);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 18,
+  attribution: "&copy; OpenStreetMap contributors"
+ }).addTo(map);
+
+ const markersLayer = L.layerGroup().addTo(map);
+ const markerById = {};
+ const westCoords = STOPS.filter(s => s.group === "west").map(s => [s.lat, s.lng]);
+ const routeLine = L.polyline(westCoords, { color: "#174e70", weight: 3, opacity: 0.75 }).addTo(map);
+
+ STOPS.forEach(stop => {
+  const marker = L.circleMarker([stop.lat, stop.lng], {
+   radius: 8,
+   fillColor: stop.group === "nyc" ? "#316b58" : "#174e70",
+   color: "#ffffff",
+   weight: 2,
+   opacity: 1,
+   fillOpacity: 0.95
+  });
+  marker.bindPopup(`<strong>${stop.num}. ${stop.name}</strong><br><small>${stop.day}</small><br>${stop.desc}`);
+  marker.on("click", () => highlightStop(stop.id));
+  markerById[stop.id] = marker;
+ });
+
+ function filteredStops(){
+  if(currentFilter === "all") return STOPS;
+  return STOPS.filter(s => s.group === currentFilter);
+ }
+
+ function highlightStop(activeId){
+  const items = filteredStops();
+  listEl.innerHTML = "";
+  items.forEach(stop => {
+   const btn = document.createElement("button");
+   btn.type = "button";
+   btn.className = "stop-item" + (stop.id === activeId ? " active" : "");
+   btn.innerHTML = `<span class="stop-num ${stop.group === "nyc" ? "nyc" : ""}">${stop.num}</span><span><span class="stop-title">${stop.name}</span><span class="stop-sub">${stop.day} • ${stop.desc}</span></span>`;
+   btn.addEventListener("click", () => {
+    highlightStop(stop.id);
+    map.setView([stop.lat, stop.lng], Math.max(map.getZoom(), 7));
+    markerById[stop.id].openPopup();
+   });
+   listEl.appendChild(btn);
+  });
+ }
+
+ function applyFilter(){
+  markersLayer.clearLayers();
+  const visible = filteredStops();
+  const coords = [];
+  visible.forEach(stop => {
+   markersLayer.addLayer(markerById[stop.id]);
+   coords.push([stop.lat, stop.lng]);
+  });
+
+  if(currentFilter === "nyc"){
+   map.removeLayer(routeLine);
+  } else {
+   routeLine.setLatLngs(westCoords);
+   if(!map.hasLayer(routeLine)) routeLine.addTo(map);
+  }
+
+  if(coords.length){
+   map.fitBounds(coords, { padding: [30, 30] });
+  }
+  highlightStop();
+ }
+
+ filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+   filterBtns.forEach(b => b.classList.remove("active"));
+   btn.classList.add("active");
+   currentFilter = btn.dataset.filter;
+   applyFilter();
+  });
+ });
+
+ applyFilter();
+})();
+</script>
+</body>
+</html>
