@@ -55,7 +55,7 @@ ul{padding-left:20px;margin:8px 0 16px}li{margin:5px 0}
 .stop-num{flex:0 0 24px;height:24px;border-radius:99px;background:var(--blue);color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
 .stop-num.nyc{background:var(--green)}
 .stop-title{font-weight:700;font-size:.92rem;display:block}
-.stop-sub{font-size:.8rem;color:var(--muted);display:block}
+.stop-sub{font-size:.8rem;color:var(--muted);display:block}.leg-info{display:block;margin-top:5px;padding:5px 8px;border-radius:7px;background:#edf3f5;color:#27485c;font-size:.78rem;font-weight:700}.leg-info small{display:block;font-weight:500;color:var(--muted)}
 footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .foot{width:min(1120px,100%);margin:auto}footer a{color:#a9d8f2}
 @media(max-width:860px){.map-grid{grid-template-columns:1fr}.stops-list{max-height:280px}}
 @media(max-width:760px){.intro,.daygrid{grid-template-columns:1fr}.hero{min-height:390px}.daybody{padding:18px}.dayhead{padding:18px}.photo{height:220px}main{width:94%}th,td{padding:10px;font-size:.84rem}}
@@ -333,25 +333,25 @@ footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .
 <script>
 (function(){
  const STOPS = [
-  { id:"nyc-1", num:"NY1", group:"nyc", day:"Dni 1–4 (24–27.07)", name:"Manhattan & Times Square", desc:"Baza noclegowa, Times Square, Piąta Aleja, High Line", lat:40.7580, lng:-73.9855 },
-  { id:"nyc-2", num:"NY2", group:"nyc", day:"Dzień 2 (25.07)", name:"Central Park & Top of the Rock", desc:"Park, Rockefeller Center, Empire State Building", lat:40.7681, lng:-73.9819 },
-  { id:"nyc-3", num:"NY3", group:"nyc", day:"Dzień 3 (26.07)", name:"Statua Wolności & Dolny Manhattan", desc:"Liberty Island, Ellis Island, Wall Street, 9/11 Memorial", lat:40.6892, lng:-74.0445 },
-  { id:"nyc-4", num:"NY4", group:"nyc", day:"Dzień 4 (27.07)", name:"Brooklyn Bridge & DUMBO", desc:"Brooklyn Bridge, DUMBO, Brooklyn Heights Promenade", lat:40.7033, lng:-73.9881 },
-  { id:"w-1", num:"1", group:"west", day:"Dzień 5 (28.07)", name:"Las Vegas & Sphere", desc:"Przylot LAS, odbiór auta, Strip, Sphere", lat:36.1215, lng:-115.1739 },
-  { id:"w-2", num:"2", group:"west", day:"Dzień 5 (28.07)", name:"Hoover Dam", desc:"Zapora na rzece Kolorado i most widokowy", lat:36.0160, lng:-114.7377 },
-  { id:"w-3", num:"3", group:"west", day:"Dzień 6 (29.07)", name:"Seligman & Williams (Route 66)", desc:"Historyczne przystanki na Route 66", lat:35.3264, lng:-112.8763 },
-  { id:"w-4", num:"4", group:"west", day:"Dni 6–7 (29–30.07)", name:"Grand Canyon South Rim", desc:"Mather Point, Rim Trail, Desert View Watchtower", lat:36.0544, lng:-112.1401 },
-  { id:"w-5", num:"5", group:"west", day:"Dni 7–8 (30–31.07)", name:"Page — Horseshoe Bend & Antelope Canyon", desc:"Horseshoe Bend i Upper Antelope Canyon", lat:36.8790, lng:-111.5104 },
-  { id:"w-6", num:"6", group:"west", day:"Dzień 8 (31.07)", name:"Monument Valley & Goosenecks", desc:"Valley Drive, Mexican Hat, Goosenecks State Park", lat:36.9980, lng:-110.0985 },
-  { id:"w-7", num:"7", group:"west", day:"Dni 9–10 (1–2.08)", name:"Moab — Arches National Park", desc:"Delicate Arch, Devils Garden, Balanced Rock, The Windows", lat:38.7331, lng:-109.5925 },
-  { id:"w-8", num:"8", group:"west", day:"Dzień 11 (3.08)", name:"Salt Lake City", desc:"Przystanek w drodze na północ", lat:40.7608, lng:-111.8910 },
-  { id:"w-9", num:"9", group:"west", day:"Dzień 11 (3.08)", name:"Idaho Falls", desc:"Nocleg nad rzeką Snake", lat:43.4917, lng:-112.0339 },
-  { id:"w-10", num:"10", group:"west", day:"Dni 12–13 (4–5.08)", name:"Yellowstone National Park", desc:"Old Faithful, Grand Prismatic, Kanion, Hayden Valley", lat:44.4280, lng:-110.5885 },
-  { id:"w-11", num:"11", group:"west", day:"Dzień 14 (6.08)", name:"Twin Falls — Shoshone Falls", desc:"Wodospad na rzece Snake w drodze do Nevady", lat:42.5963, lng:-114.3956 },
-  { id:"w-12", num:"12", group:"west", day:"Dzień 14 (6.08)", name:"Elko", desc:"Nocleg tranzytowy w Nevadzie", lat:40.8324, lng:-115.7631 },
-  { id:"w-13", num:"13", group:"west", day:"Dzień 15 (7.08)", name:"Reno & Lake Tahoe", desc:"Reno oraz opcjonalnie Lake Tahoe", lat:39.5296, lng:-119.8138 },
-  { id:"w-14", num:"14", group:"west", day:"Dni 16–18 (8–10.08)", name:"Sequoia & Kings Canyon (Three Rivers)", desc:"General Sherman Tree, Moro Rock, General Grant Tree", lat:36.4864, lng:-118.5658 },
-  { id:"w-15", num:"15", group:"west", day:"Dni 19–22 (11–14.08)", name:"Los Angeles, Santa Monica & Hollywood", desc:"Plaże Santa Monica/Venice, Hollywood, Griffith Observatory, wylot LAX", lat:34.0522, lng:-118.2437 }
+  { id:"nyc-1", num:"NY1", group:"nyc", day:"Dni 1–4 (24–27.07)", name:"Manhattan & Times Square", desc:"Baza noclegowa, Times Square, Piąta Aleja, High Line", leg:"Punkt bazowy", legDetail:"Przemieszczanie pieszo i metrem; bez przejazdu autem.", lat:40.7580, lng:-73.9855 },
+  { id:"nyc-2", num:"NY2", group:"nyc", day:"Dzień 2 (25.07)", name:"Central Park & Top of the Rock", desc:"Park, Rockefeller Center, Empire State Building", leg:"ok. 2–3 km pieszo", legDetail:"Około 25–40 min spacerem z rejonu Times Square; możliwe też metro.", lat:40.7681, lng:-73.9819 },
+  { id:"nyc-3", num:"NY3", group:"nyc", day:"Dzień 3 (26.07)", name:"Statua Wolności & Dolny Manhattan", desc:"Liberty Island, Ellis Island, Wall Street, 9/11 Memorial", leg:"ok. 7–9 km pieszo + prom", legDetail:"Zależnie od hotelu i kolejności zwiedzania; prom na Liberty Island/Ellis Island. Bez przejazdu autem.", lat:40.6892, lng:-74.0445 },
+  { id:"nyc-4", num:"NY4", group:"nyc", day:"Dzień 4 (27.07)", name:"Brooklyn Bridge & DUMBO", desc:"Brooklyn Bridge, DUMBO, Brooklyn Heights Promenade", leg:"ok. 3–5 km pieszo", legDetail:"Spacer z Dolnego Manhattanu przez most i DUMBO; dojazd do punktu startowego metrem.", lat:40.7033, lng:-73.9881 },
+  { id:"w-1", num:"1", group:"west", day:"Dzień 5 (28.07)", name:"Las Vegas & Sphere", desc:"Przylot LAS, odbiór auta, Strip, Sphere", leg:"Punkt startowy road tripu", legDetail:"Odbiór samochodu na lotnisku LAS; dystans do hotelu zależy od lokalizacji.", lat:36.1215, lng:-115.1739 },
+  { id:"w-2", num:"2", group:"west", day:"Dzień 5 (28.07)", name:"Hoover Dam", desc:"Zapora na rzece Kolorado i most widokowy", leg:"ok. 55–60 km • 45–60 min", legDetail:"W jedną stronę z Las Vegas. Tego samego dnia powrót do Las Vegas.", lat:36.0160, lng:-114.7377 },
+  { id:"w-3", num:"3", group:"west", day:"Dzień 6 (29.07)", name:"Seligman & Williams (Route 66)", desc:"Historyczne przystanki na Route 66", leg:"ok. 270 km • 2 godz. 45 min", legDetail:"Z Las Vegas do Seligman (po powrocie z Hoover Dam poprzedniego dnia); dalej Williams ok. 70 km / 45 min.", lat:35.3264, lng:-112.8763 },
+  { id:"w-4", num:"4", group:"west", day:"Dni 6–7 (29–30.07)", name:"Grand Canyon South Rim", desc:"Mather Point, Rim Trail, Desert View Watchtower", leg:"ok. 165 km • 1 godz. 45 min", legDetail:"Z rejonu Seligman przez Williams do Tusayan / Grand Canyon Village; czas bez dłuższych postojów.", lat:36.0544, lng:-112.1401 },
+  { id:"w-5", num:"5", group:"west", day:"Dni 7–8 (30–31.07)", name:"Page — Horseshoe Bend & Antelope Canyon", desc:"Horseshoe Bend i Upper Antelope Canyon", leg:"ok. 230–260 km • 3–3,5 godz.", legDetail:"Z Grand Canyon South Rim do Page, z przejazdem Desert View Drive i możliwymi krótkimi postojami.", lat:36.8790, lng:-111.5104 },
+  { id:"w-6", num:"6", group:"west", day:"Dzień 8 (31.07)", name:"Monument Valley & Goosenecks", desc:"Valley Drive, Mexican Hat, Goosenecks State Park", leg:"ok. 240–290 km • 3,5–4 godz.", legDetail:"Z Page przez Mexican Hat i Goosenecks do Monument Valley; dystans zależy od kolejności i dokładnych punktów postojowych.", lat:36.9980, lng:-110.0985 },
+  { id:"w-7", num:"7", group:"west", day:"Dni 9–10 (1–2.08)", name:"Moab — Arches National Park", desc:"Delicate Arch, Devils Garden, Balanced Rock, The Windows", leg:"ok. 230–250 km • 2,5–3 godz.", legDetail:"Z Monument Valley do Moab; dojazd do wejścia Arches następnego dnia to dodatkowe ok. 30–40 km.", lat:38.7331, lng:-109.5925 },
+  { id:"w-8", num:"8", group:"west", day:"Dzień 11 (3.08)", name:"Salt Lake City", desc:"Przystanek w drodze na północ", leg:"ok. 375 km • 3 godz. 45 min", legDetail:"Z Moab do Salt Lake City; bez dłuższego zwiedzania i postojów.", lat:40.7608, lng:-111.8910 },
+  { id:"w-9", num:"9", group:"west", day:"Dzień 11 (3.08)", name:"Idaho Falls", desc:"Nocleg nad rzeką Snake", leg:"ok. 350 km • 3,5–4 godz.", legDetail:"Z Salt Lake City do Idaho Falls autostradą I-15.", lat:43.4917, lng:-112.0339 },
+  { id:"w-10", num:"10", group:"west", day:"Dni 12–13 (4–5.08)", name:"Yellowstone National Park", desc:"Old Faithful, Grand Prismatic, Kanion, Hayden Valley", leg:"ok. 170–190 km • 1 godz. 45 min–2 godz.", legDetail:"Z Idaho Falls do West Yellowstone / zachodniej bramy. Dodatkowe przejazdy wewnątrz parku są osobne.", lat:44.4280, lng:-110.5885 },
+  { id:"w-11", num:"11", group:"west", day:"Dzień 14 (6.08)", name:"Twin Falls — Shoshone Falls", desc:"Wodospad na rzece Snake w drodze do Nevady", leg:"ok. 345 km • 3,5–4 godz.", legDetail:"Z West Yellowstone do Twin Falls; czas samej jazdy, bez wizyty przy wodospadzie.", lat:42.5963, lng:-114.3956 },
+  { id:"w-12", num:"12", group:"west", day:"Dzień 14 (6.08)", name:"Elko", desc:"Nocleg tranzytowy w Nevadzie", leg:"ok. 420 km • 4–4,5 godz.", legDetail:"Z Twin Falls do Elko; uwzględnij zmianę strefy czasowej po drodze.", lat:40.8324, lng:-115.7631 },
+  { id:"w-13", num:"13", group:"west", day:"Dzień 15 (7.08)", name:"Reno & Lake Tahoe", desc:"Reno oraz opcjonalnie Lake Tahoe", leg:"ok. 460–470 km • 4–4,5 godz.", legDetail:"Z Elko do Reno; Lake Tahoe to opcjonalny dodatkowy dojazd.", lat:39.5296, lng:-119.8138 },
+  { id:"w-14", num:"14", group:"west", day:"Dni 16–18 (8–10.08)", name:"Sequoia & Kings Canyon (Three Rivers)", desc:"General Sherman Tree, Moro Rock, General Grant Tree", leg:"ok. 520–585 km • 6–7 godz.", legDetail:"Z Reno do Three Rivers / Visalia; dokładny dystans zależy od noclegu i wybranej trasy.", lat:36.4864, lng:-118.5658 },
+  { id:"w-15", num:"15", group:"west", day:"Dni 19–22 (11–14.08)", name:"Los Angeles, Santa Monica & Hollywood", desc:"Plaże Santa Monica/Venice, Hollywood, Griffith Observatory, wylot LAX", leg:"ok. 360–430 km • 4,5–6 godz.", legDetail:"Z Three Rivers / Visalia do Los Angeles; czas zależy mocno od korków.", lat:34.0522, lng:-118.2437 }
  ];
 
  let currentFilter = "all";
@@ -366,7 +366,14 @@ footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .
 
  const markersLayer = L.layerGroup().addTo(map);
  const markerById = {};
- const westCoords = STOPS.filter(s => s.group === "west").map(s => [s.lat, s.lng]);
+ const westStops = STOPS.filter(s => s.group === "west");
+ const vegasStart = westStops[0];
+ const hooverStop = westStops[1];
+ const westCoords = [
+  [vegasStart.lat, vegasStart.lng], [hooverStop.lat, hooverStop.lng],
+  [vegasStart.lat, vegasStart.lng],
+  ...westStops.slice(2).map(s => [s.lat, s.lng])
+ ];
  const routeLine = L.polyline(westCoords, { color: "#174e70", weight: 3, opacity: 0.75 }).addTo(map);
 
  STOPS.forEach(stop => {
@@ -378,7 +385,7 @@ footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .
    opacity: 1,
    fillOpacity: 0.95
   });
-  marker.bindPopup(`<strong>${stop.num}. ${stop.name}</strong><br><small>${stop.day}</small><br>${stop.desc}`);
+  marker.bindPopup(`<strong>${stop.num}. ${stop.name}</strong><br><small>${stop.day}</small><br>${stop.desc}<br><br><b>${stop.leg}</b><br><small>${stop.legDetail}</small>`);
   marker.on("click", () => highlightStop(stop.id));
   markerById[stop.id] = marker;
  });
@@ -395,7 +402,7 @@ footer{background:#142b3a;color:#e8eef1;padding:35px 4%;font-size:.9rem}footer .
    const btn = document.createElement("button");
    btn.type = "button";
    btn.className = "stop-item" + (stop.id === activeId ? " active" : "");
-   btn.innerHTML = `<span class="stop-num ${stop.group === "nyc" ? "nyc" : ""}">${stop.num}</span><span><span class="stop-title">${stop.name}</span><span class="stop-sub">${stop.day} • ${stop.desc}</span></span>`;
+   btn.innerHTML = `<span class="stop-num ${stop.group === "nyc" ? "nyc" : ""}">${stop.num}</span><span><span class="stop-title">${stop.name}</span><span class="stop-sub">${stop.day} • ${stop.desc}</span><span class="leg-info">${stop.leg}<small>${stop.legDetail}</small></span></span>`;
    btn.addEventListener("click", () => {
     highlightStop(stop.id);
     map.setView([stop.lat, stop.lng], Math.max(map.getZoom(), 7));
